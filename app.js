@@ -1365,10 +1365,18 @@
       if (navigator.webdriver) { window.__huddleMail = url; return; } // (tests read it instead of opening Mail)
       location.href = url;
     };
+    appVersion(go);
+  }
+  // The app's version ("v287"), read from this phone's offline copy (no network); '' if there isn't one yet.
+  function appVersion(cb) {
     try {
-      if (window.caches && caches.keys) caches.keys().then(function (ks) { var n = ks.map(function (k) { var m = /^huddle(?:test)?-(?:test-)?v(\d+)$/.exec(k); return m ? +m[1] : 0; }).sort(function (x, y) { return y - x; })[0]; go(n ? 'v' + n : ''); }, function () { go(''); });
-      else go('');
-    } catch (e) { go(''); }
+      if (window.caches && caches.keys) caches.keys().then(function (ks) { var n = ks.map(function (k) { var m = /^huddle(?:test)?-(?:test-)?v(\d+)$/.exec(k); return m ? +m[1] : 0; }).sort(function (x, y) { return y - x; })[0]; cb(n ? 'v' + n : ''); }, function () { cb(''); });
+      else cb('');
+    } catch (e) { cb(''); }
+  }
+  // Small, at the bottom of the opening screen (the user asked, Nov 29, 2026)
+  function showVersion() {
+    appVersion(function (v) { var el = $('#app-version'); if (el && v) { el.textContent = 'Huddle ' + v; el.hidden = false; } });
   }
   // Which Covenant Path Report list a focus name is on: "New member", "Returning member" or "Being taught".
   function tnOrigin(a) {
@@ -5140,6 +5148,7 @@
       if (top) dismissSheet(top);
     });
     enableSwipeDown(); enableSwipeRemove();
+    showVersion(); setTimeout(showVersion, 4000); // (the offline copy may still be saving on a first visit)
     window.__huddleReady = true; // theme.js shows a message instead of a blank screen if this never happens
     // The opening picture stays a moment (about a second and a half from launch), then fades away.
     var splash = $('#splash');

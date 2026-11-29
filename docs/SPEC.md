@@ -1074,3 +1074,4 @@ handoff link without it loads with no referrals (referrals are no longer shown, 
   on A ministering assignment and Invited to consider a full-time mission (with Aaronic Priesthood ordination).
 - **Opportunities to invite** offers "Temple open house" among its ideas for an event (Nov 29, 2026).
 - **Sacrament attendance's line** (Nov 29, 2026): "Tap each person who attended sacrament meeting. These names are everyone on the Covenant Path Report and the focus names."
+- **The opening screen shows the app's version** in small gray under the disclaimer ("Huddle v288"), read from the phone's offline copy; it stays hidden until that copy exists (Nov 29, 2026).
