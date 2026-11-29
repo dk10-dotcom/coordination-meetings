@@ -127,13 +127,13 @@
       { k: 'aaronic', t: 'Aaronic Priesthood ordination', help: 'Aaronic Priesthood ordination', opt: true },
       { k: 'bfd', t: 'Performed baptisms for the dead', help: 'Perform baptisms for the dead', temple: true },
       { k: 'calling', t: 'A calling', help: 'A calling' },
-      { k: 'minassign', t: 'A ministering assignment', help: 'A ministering assignment' },
+      { k: 'minassign', t: 'A ministering assignment', help: 'A ministering assignment', opt: true },
       { k: 'ministers', t: 'Assigned ministers', help: 'Assigned ministers' },
       { k: 'famname', t: 'Prepared a family name for the temple', help: 'Prepare a family name for the temple' },
-      { k: 'institute', t: 'Invited to attend institute', help: 'Invite to attend institute' },
+      { k: 'institute', t: 'Invited to attend institute/seminary', help: 'Invite to attend institute/seminary' }, // (seminary too, Nov 29, 2026)
       { k: 'prep', t: 'Invited to mission or temple preparation', help: 'Invite to mission or temple preparation' },
       { k: 'patriarch', t: 'Interview for patriarchal blessing', help: 'Interview for patriarchal blessing' },
-      { k: 'mission', t: 'Invited to consider a full-time mission', help: 'Invite to consider a full-time mission' }
+      { k: 'mission', t: 'Invited to consider a full-time mission', help: 'Invite to consider a full-time mission', opt: true }
     ],
     rm: [
       { k: 'friends', t: 'Has friends at church', help: 'Friends at church' },
@@ -1628,7 +1628,7 @@
   // "Other ways to invite" (the user took it out); that card stays only in the cards-open layout used by tests.
   // An empty assignment shows the invite ideas as quick picks for "Assignment"; "Assigned to" says who.
   // (The user took the Tip of the week and the source line off these cards on Nov 18, 2026; the Tips sheet keeps its source line.)
-  var OPP_STARTERS = ['Special sacrament meeting', 'Christmas sacrament meeting', 'Easter sacrament meeting', 'Member speaking in sacrament meeting', 'Stake conference', 'Ward conference', 'Ward activity', 'Youth activity', 'Dinner or home evening', 'Baptismal service', 'Sports night', 'Self-reliance or other classes', 'Service project'];
+  var OPP_STARTERS = ['Special sacrament meeting', 'Christmas sacrament meeting', 'Easter sacrament meeting', 'Member speaking in sacrament meeting', 'Stake conference', 'Ward conference', 'Ward activity', 'Youth activity', 'Dinner or home evening', 'Baptismal service', 'Temple open house', 'Sports night', 'Self-reliance or other classes', 'Service project'];
   var INVITE_IDEAS = ['Members invite friends and neighbors', 'Members go on a visit with the missionaries', 'Share it on the ward’s activity page'];
   function chips(action, a, list) {
     return h('div', { class: 'idea-chips' }, list.map(function (t) { return h('button', { type: 'button', class: 'idea-chip', 'data-action': action, 'data-a': a, 'data-b': t, text: t }); }));

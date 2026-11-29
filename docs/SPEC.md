@@ -247,13 +247,13 @@ marked in the Huddle; next ordinance and What will help are ward council's).
 | Meet with the bishop | Has friends at church | Attended sacrament meeting |
 | Performed baptisms for the dead (red, with the 30-day countdown, until checked) | Aaronic Priesthood ordination (if applicable) | Has friends at church |
 | A calling | Melchizedek Priesthood ordination (if applicable) | Met the bishop |
-| A ministering assignment | A calling | Participated in family history |
+| A ministering assignment (if applicable) | A calling | Participated in family history |
 | Assigned ministers | A ministering assignment | |
 | Prepared a family name for the temple | Assigned ministers | |
-| Invited to attend institute | Prepared a family name for the temple | |
+| Invited to attend institute/seminary | Prepared a family name for the temple | |
 | Invited to mission or temple preparation | Meet with the bishop | |
 | Interview for patriarchal blessing | Performed baptisms for the dead | |
-| Invited to consider a full-time mission | Received endowment | |
+| Invited to consider a full-time mission (if applicable) | Received endowment | |
 | | Sealed to parents | |
 | | Sealed to spouse (if applicable) | |
 
@@ -1070,3 +1070,6 @@ handoff link without it loads with no referrals (referrals are no longer shown, 
 - **On the report, this week's assignments stand out** (Nov 21, 2026): each focus name's and each opportunity's assignment
   sits in a light orange box with ASSIGNMENT, the assignment in bold, then "Assigned to … · when" and any gray note.
   Return and Report keeps the plain lines. The sample report is now 5 pages.
+- **New members' checklist (Nov 29, 2026):** "Invited to attend institute/seminary" (was institute only), and Doesn't apply
+  on A ministering assignment and Invited to consider a full-time mission (with Aaronic Priesthood ordination).
+- **Opportunities to invite** offers "Temple open house" among its ideas for an event (Nov 29, 2026).
