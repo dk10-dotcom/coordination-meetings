@@ -1875,3 +1875,6 @@ li.flag-focus .row-flag { color: #8A5A00; }
 .exp-date-chev { flex: none; color: #B4BBC8; font-size: 20px; line-height: 1; }
 .exp-body .exp-edit { display: block; margin: 0 0 6px; }
 .exp-date-v { white-space: nowrap; text-align: right; }
+
+/* The disclaimer on the opening screen: small enough to sit on one line (the user asked, Nov 29, 2026) */
+.fine-notes .credit { white-space: nowrap; font-size: min(12px, calc((100vw - 40px) / 33)); letter-spacing: -.01em; }
