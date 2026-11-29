@@ -1073,3 +1073,4 @@ handoff link without it loads with no referrals (referrals are no longer shown, 
 - **New members' checklist (Nov 29, 2026):** "Invited to attend institute/seminary" (was institute only), and Doesn't apply
   on A ministering assignment and Invited to consider a full-time mission (with Aaronic Priesthood ordination).
 - **Opportunities to invite** offers "Temple open house" among its ideas for an event (Nov 29, 2026).
+- **Sacrament attendance's line** (Nov 29, 2026): "Tap each person who attended sacrament meeting. These names are everyone on the Covenant Path Report and the focus names."

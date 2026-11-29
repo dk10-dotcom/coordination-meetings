@@ -1,5 +1,5 @@
 /* Offline support: caches the page's own files only. It never stores form data. */
-var CACHE = 'huddle-v286';
+var CACHE = 'huddle-v287';
 var FILES = [
   './',
   'index.html',
