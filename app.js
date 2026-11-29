@@ -535,7 +535,11 @@
         h('p', { class: 'cal-picked', text: sel ? whenShow(sel) : 'No date picked' }));
     }
     draw();
-    var put = function (v) { if (!input) { setPath(path, v); saveDraft(); renderAll(); return; } input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); };
+    var put = function (v) {
+      var bt = /^cp\.bt\.(\d+)\.bap$/.exec(path); // someone being taught: a baptism date means committed (as on their screen)
+      if (!input || !input.offsetParent) { setPath(path, v); if (bt && state.cp.bt[+bt[1]]) state.cp.bt[+bt[1]].committed = !!v; saveDraft(); renderAll(); renderBefore(); renderPerson(); return; }
+      input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
     ask({ title: label || 'Baptism date', plain: true, custom: box, primary: 'Apply', onPrimary: function () { if (sel && sel !== cur) put(sel); },
       secondary: 'Clear', onSecondary: function () { if (cur) put(''); }, tertiary: { label: 'Cancel', run: function () {} } });
   }
@@ -1278,9 +1282,17 @@
     if (kind === 'wc') { var stt = btn.querySelector('.step-status'); if (stt && stt.firstChild && stt.firstChild.nodeType === 3) stt.firstChild.nodeValue = openList.length ? plural(openList.length, 'step', 'steps') + ' open' : 'Every step done'; }
     if (!open) return li;
     var items = (CHECKLISTS[gid] || []).filter(function (c) { return kind === 'bw' || (expKeys || []).indexOf(c.k) >= 0; });
+    // Before Ward Council: the dates first, each tappable to change, then Edit details, then the steps (the user asked, Nov 29, 2026)
+    var base = 'cp.' + gid + '.' + i + '.', dateRow = function (k, label) {
+      var v = str(a[k]).trim(), d = parseISO(v);
+      return h('button', { type: 'button', class: 'exp-date' + (d ? '' : ' unset'), 'data-action': 'date-pick', 'data-a': base + k, 'data-b': label, 'aria-label': label + ': ' + (d ? whenShow(v) : 'none yet') + '. Tap to change.' }, [
+        h('span', { class: 'after-k', text: label }), h('span', { class: 'exp-date-v', text: d ? whenShow(v) : 'Add a date' }), h('span', { class: 'exp-date-chev', 'aria-hidden': 'true', text: '›' })]);
+    };
+    var dates = kind === 'bw' ? (gid === 'nm' ? [dateRow('bap', 'Baptism date')] : gid === 'bt' ? [dateRow('bap', 'Baptism date'), dateRow('appt', 'Next appointment')] : []) : [];
     li.appendChild(h('div', { class: 'exp-body' }, [
-      items.length ? h('ul', { class: 'ck-list' }, items.map(function (c) { return ckRow(gid, i, a, c); })) : h('p', { class: 'exp-none', text: 'Every step is done.' }),
-      kind === 'bw' ? h('button', { type: 'button', class: 'btn-link exp-edit', 'data-action': 'open-person', 'data-a': gid, 'data-b': i, 'data-kind': 'bw' }, ['Edit details ›']) : null
+      dates.length ? h('div', { class: 'exp-dates' }, dates) : null,
+      kind === 'bw' ? h('button', { type: 'button', class: 'btn-link exp-edit', 'data-action': 'open-person', 'data-a': gid, 'data-b': i, 'data-kind': 'bw' }, ['Edit details ›']) : null,
+      items.length ? h('ul', { class: 'ck-list' }, items.map(function (c) { return ckRow(gid, i, a, c); })) : h('p', { class: 'exp-none', text: 'Every step is done.' })
     ]));
     return li;
   }

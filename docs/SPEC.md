@@ -1075,3 +1075,6 @@ handoff link without it loads with no referrals (referrals are no longer shown, 
 - **Opportunities to invite** offers "Temple open house" among its ideas for an event (Nov 29, 2026).
 - **Sacrament attendance's line** (Nov 29, 2026): "Tap each person who attended sacrament meeting. These names are everyone on the Covenant Path Report and the focus names."
 - **The opening screen shows the app's version** in small gray under the disclaimer ("Huddle v288"), read from the phone's offline copy; it stays hidden until that copy exists (Nov 29, 2026).
+- **Before Ward Council: a name's dates at the top** (Nov 29, 2026). Opening a name shows, first, a new member's
+  Baptism date, or someone being taught's Baptism date and Next appointment; each is a row that opens the calendar to
+  change it (Clear on a baptism date takes committed off too). Then Edit details, then the steps. `test/bwdates.js`.
